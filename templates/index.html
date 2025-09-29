@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Prediksi Risiko Jantung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* New, distinct UI: solid teal brand, neutral grays, Inter font, no gradients, responsive 2-col form */
+
+      :root {
+        --primary: #0d9488; /* teal-600 */
+        --text: #111827; /* neutral-900 */
+        --muted: #6b7280; /* neutral-500/600 */
+        --canvas: #f3f4f6; /* neutral-100 */
+        --surface: #ffffff; /* white */
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: var(--canvas);
+        color: var(--text);
+        font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        line-height: 1.5;
+      }
+
+      main {
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 32px 16px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 980px;
+        background: var(--surface);
+        border: 1px solid rgba(17, 24, 39, 0.06);
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+        overflow: hidden;
+        margin: 32px auto;
+      }
+
+      .header {
+        background: var(--primary);
+        color: var(--surface);
+        padding: 20px 24px;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .header h1 {
+        font-size: 1.375rem;
+        font-weight: 700;
+        margin: 0;
+        letter-spacing: 0.2px;
+      }
+
+      .header p {
+        margin: 4px 0 0;
+        font-size: 0.95rem;
+        opacity: 0.9;
+      }
+
+      .content {
+        padding: 24px;
+      }
+
+      form {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 24px;
+      }
+
+      @media (min-width: 768px) {
+        form {
+          grid-template-columns: 1fr 1fr;
+          gap: 20px;
+        }
+      }
+
+      .form-group[data-span="2"] {
+        grid-column: span 2;
+      }
+
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text);
+        margin-bottom: 6px;
+      }
+
+      input[type="number"],
+      select {
+        width: 100%;
+        background: var(--surface);
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 0.975rem;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        appearance: none;
+      }
+
+      select {
+        background-image: linear-gradient(
+            45deg,
+            transparent 50%,
+            var(--muted) 50%
+          ),
+          linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+        background-position: calc(100% - 18px) calc(1em - 2px),
+          calc(100% - 13px) calc(1em - 2px);
+        background-size: 5px 5px, 5px 5px;
+        background-repeat: no-repeat;
+        padding-right: 32px;
+      }
+
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12);
+      }
+
+      .actions {
+        grid-column: 1 / -1;
+      }
+
+      button[type="submit"] {
+        width: 100%;
+        background: var(--primary);
+        color: var(--surface);
+        border: 1px solid var(--primary);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-weight: 700;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: transform 0.06s ease, box-shadow 0.15s ease;
+        box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
+      }
+
+      button[type="submit"]:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+      }
+
+      button[type="submit"]:active {
+        transform: translateY(0);
+        box-shadow: 0 6px 16px rgba(17, 24, 39, 0.1);
+      }
+
+      .result {
+        grid-column: 1 / -1;
+        margin: 16px 24px;
+        padding: 14px 16px;
+        border: 1px dashed rgba(17, 24, 39, 0.18);
+        background: #f8fafc;
+        border-radius: 12px;
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .form-wrap {
+        max-width: 860px;
+        margin: 0 auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Cek Risiko Jantung</h1>
+        <p>Ketahui kondisi kesehatan jantung Anda</p>
+      </div>
+
+      <form action="/predict" method="post">
+        <div class="form-group">
+          <label for="age">Umur Anda</label>
+          <input
+            type="number"
+            id="age"
+            name="age"
+            placeholder="Contoh: 45"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="sex">Jenis Kelamin</label>
+          <select id="sex" name="sex">
+            <option value="0">Perempuan</option>
+            <option value="1">Laki-laki</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="cp">Jenis Nyeri di Dada yang Dirasakan</label>
+          <select id="cp" name="cp">
+            <option value="0">Nyeri khas karena masalah jantung</option>
+            <option value="1">Nyeri tidak khas</option>
+            <option value="2">Nyeri bukan karena masalah jantung</option>
+            <option value="3">Tidak pernah nyeri dada</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="trestbps">Tekanan Darah Saat Istirahat</label>
+          <input
+            type="number"
+            id="trestbps"
+            name="trestbps"
+            placeholder="Angka atas (sistolik), contoh: 120"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="chol">Tingkat Kolesterol Anda</label>
+          <input
+            type="number"
+            id="chol"
+            name="chol"
+            placeholder="Contoh: 200"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="fbs">Apakah Gula Darah Puasa di Atas 120?</label>
+          <select id="fbs" name="fbs">
+            <option value="1">Ya</option>
+            <option value="0">Tidak</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="restecg">Hasil Rekam Jantung (EKG) Saat Istirahat</label>
+          <select id="restecg" name="restecg">
+            <option value="0">Normal</option>
+            <option value="1">Ada sedikit kelainan</option>
+            <option value="2">Kemungkinan ada pembengkakan jantung</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="thalach">Detak Jantung Tertinggi per Menit</label>
+          <input
+            type="number"
+            id="thalach"
+            name="thalach"
+            placeholder="Saat beraktivitas berat, contoh: 150"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="exang">Apakah Dada Terasa Nyeri Saat Beraktivitas?</label>
+          <select id="exang" name="exang">
+            <option value="1">Ya</option>
+            <option value="0">Tidak</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="oldpeak">Angka Perubahan EKG Setelah Aktivitas</label>
+          <input
+            type="number"
+            step="0.1"
+            id="oldpeak"
+            name="oldpeak"
+            placeholder="Contoh: 1.5"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="slope">Bentuk Grafik EKG Saat Puncak Aktivitas</label>
+          <select id="slope" name="slope">
+            <option value="0">Grafiknya menanjak</option>
+            <option value="1">Grafiknya datar</option>
+            <option value="2">Grafiknya menurun</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="ca">Jumlah Pembuluh Darah Utama yang Bermasalah</label>
+          <select id="ca" name="ca">
+            <option value="0">0</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="thal">Riwayat Kelainan Darah (Thalassemia)</label>
+          <select id="thal" name="thal">
+            <option value="1">Normal / Tidak ada</option>
+            <option value="2">Ada (jenis permanen)</option>
+            <option value="3">Ada (jenis bisa pulih)</option>
+          </select>
+        </div>
+
+        <button type="submit">Cek Risiko Sekarang</button>
+      </form>
+
+      {% if prediction_text %}
+      <div class="result">
+        <strong>Hasil Analisis:</strong> {{ prediction_text }}
+      </div>
+      {% endif %}
+    </div>
+  </body>
+</html>

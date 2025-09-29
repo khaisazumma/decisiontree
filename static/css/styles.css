@@ -1,0 +1,190 @@
+/* New, distinct UI: solid teal brand, neutral grays, Inter font, no gradients, responsive 2-col form */
+
+:root {
+  /* 5-color palette */
+  --primary: #0d9488; /* teal-600 */
+  --text: #111827; /* neutral-900 */
+  --muted: #6b7280; /* neutral-500/600 */
+  --canvas: #f3f4f6; /* neutral-100 */
+  --surface: #ffffff; /* white */
+}
+
+/* Base */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--canvas);
+  color: var(--text);
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+main {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+}
+
+/* Card container */
+.container {
+  width: 100%;
+  max-width: 980px;
+  background: var(--surface);
+  border: 1px solid rgba(17, 24, 39, 0.06); /* text with opacity */
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(17, 24, 39, 0.06);
+  overflow: hidden;
+}
+
+/* Header bar distinct look */
+.header {
+  background: var(--primary);
+  color: var(--surface);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--surface);
+  border-radius: 3px;
+  transform: rotate(45deg);
+  opacity: 0.9;
+}
+
+.header h1 {
+  font-size: 1.375rem; /* 22px */
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.2px;
+}
+
+.header p {
+  margin: 2px 0 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+/* Body layout */
+.content {
+  padding: 24px;
+}
+
+.intro {
+  color: var(--muted);
+  font-size: 0.975rem;
+  margin-bottom: 18px;
+}
+
+/* Responsive grid form: 1 col mobile, 2 cols ≥768px */
+form {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  form {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+}
+
+/* Form groups always span 1; make wide sections span 2 if needed via [data-span="2"] */
+.form-group[data-span="2"] {
+  grid-column: span 2;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+input[type="number"],
+select {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid rgba(17, 24, 39, 0.12);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.975rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  appearance: none;
+}
+
+select {
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(1em - 2px), calc(100% - 13px) calc(1em - 2px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 32px;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.12); /* primary with opacity */
+}
+
+/* Actions row spans full width */
+.actions {
+  grid-column: 1 / -1;
+}
+
+button[type="submit"] {
+  width: 100%;
+  background: var(--primary);
+  color: var(--surface);
+  border: 1px solid var(--primary);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.06s ease, box-shadow 0.15s ease;
+  box-shadow: 0 8px 20px rgba(17, 24, 39, 0.08);
+}
+
+button[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(17, 24, 39, 0.12);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 16px rgba(17, 24, 39, 0.1);
+}
+
+/* Result block distinct style */
+.result {
+  grid-column: 1 / -1;
+  margin-top: 6px;
+  padding: 14px 16px;
+  border: 1px dashed rgba(17, 24, 39, 0.18);
+  background: #f8fafc; /* uses neutral feel, still within neutrals */
+  border-radius: 12px;
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Utility: narrow max width for form on large screens */
+.form-wrap {
+  max-width: 860px;
+  margin: 0 auto;
+}
